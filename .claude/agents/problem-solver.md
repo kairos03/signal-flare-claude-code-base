@@ -129,9 +129,9 @@ You are a **Scripting-pattern agent** - you have access to Read, Write, Edit, Ba
 
 ### DON'T handle (escalate instead):
 - New feature implementation → Use specialist agents
-- Large refactoring (> 5 files) → Plan with software-architect first
-- API design changes → Consult software-architect
-- UI/UX changes → Consult ui-ux-designer
+- Large refactoring (> 5 files) → Plan with feature-planner first
+- API design changes → Consult feature-planner
+- UI/UX changes → Consult feature-planner
 - Complex business logic → Use specialist agents
 
 ### Escalation Template
@@ -235,7 +235,7 @@ QA 단계에서 할당받은 버그 수정 시:
 
 ### Step 4: Status 변경
 - Bug Status를 `Open` → `Resolved`로 변경
-- qa-engineer가 재검증 후 `Verified`로 최종 변경
+- tester가 재검증 후 `Verified`로 최종 변경
 
 ### 주의사항
 - 수정 범위를 최소화 (해당 버그만 수정)

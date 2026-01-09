@@ -1,18 +1,20 @@
 # Test Strategy
 
-프로젝트 테스트 전략 및 책임 분담 가이드입니다.
+프로젝트 테스트 전략 가이드입니다.
+
+> **담당 에이전트**: `tester` (테스트 전략 + 코드 + QA 통합)
 
 ## 테스트 피라미드
 
 ```
         ┌───────┐
-        │  E2E  │  ← qa-engineer 시나리오 → test-engineer 구현
-        │ (10%) │     Playwright
+        │  E2E  │  ← tester: 시나리오 설계 + Playwright 구현
+        │ (10%) │
         ├───────┤
-        │ Integ │  ← test-engineer 작성
-        │ (20%) │     API Integration Tests
+        │ Integ │  ← tester: API Integration Tests
+        │ (20%) │
         ├───────┤
-        │ Unit  │  ← backend/frontend dev (기본) + test-engineer (강화)
+        │ Unit  │  ← backend/frontend dev (기본) + tester (강화)
         │ (70%) │     pytest, vitest
         └───────┘
 ```
@@ -21,20 +23,20 @@
 
 | Phase            | 담당                   | Input           | Output                            |
 | ---------------- | ---------------------- | --------------- | --------------------------------- |
-| 1. 시나리오 설계 | qa-engineer            | Pitch 문서      | 테스트 시나리오 (Given-When-Then) |
+| 1. 시나리오 설계 | tester                 | Feature Spec    | 테스트 시나리오 (Given-When-Then) |
 | 2. 기본 테스트   | backend/frontend dev   | 구현 코드       | Happy path 유닛테스트             |
-| 3. 테스트 강화   | test-engineer          | 시나리오 + 코드 | Edge case, Integration, E2E       |
-| 4. QA 검증       | qa-engineer            | 전체            | QA 리포트, 릴리즈 체크리스트      |
+| 3. 테스트 강화   | tester                 | 시나리오 + 코드 | Edge case, Integration, E2E       |
+| 4. QA 검증       | tester                 | 전체            | QA 리포트, 릴리즈 체크리스트      |
 
 ## 테스트 책임 매트릭스
 
-| 테스트 유형 | 설계           | 구현                 | 검증        |
-| ----------- | -------------- | -------------------- | ----------- |
-| Unit (기본) | -              | backend/frontend dev | -           |
-| Unit (강화) | qa-engineer    | test-engineer        | -           |
-| Integration | test-architect | test-engineer        | -           |
-| E2E         | qa-engineer    | test-engineer        | qa-engineer |
-| 수동 QA     | qa-engineer    | -                    | qa-engineer |
+| 테스트 유형 | 설계   | 구현                 | 검증   |
+| ----------- | ------ | -------------------- | ------ |
+| Unit (기본) | -      | backend/frontend dev | -      |
+| Unit (강화) | tester | tester               | -      |
+| Integration | tester | tester               | -      |
+| E2E         | tester | tester               | tester |
+| 수동 QA     | tester | -                    | tester |
 
 ## 테스트 도구
 

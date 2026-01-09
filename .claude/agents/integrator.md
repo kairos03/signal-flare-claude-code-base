@@ -262,9 +262,9 @@ class ResourceResponse(BaseModel):
 ## Escalation Protocol
 
 ### When to Escalate
-- **Major API redesign needed** → software-architect
+- **Major API redesign needed** → feature-planner
 - **Complex backend logic changes** → fastapi-backend-developer
-- **UI changes needed** → frontend-senior-react + ui-ux-designer
+- **UI changes needed** → frontend-senior-react
 - **Security concerns** → Notify user immediately
 
 ### Escalation Template
@@ -294,7 +294,7 @@ class ResourceResponse(BaseModel):
    - QA 진행 가능 안내
 
 4. **다음 에이전트 안내**
-   - "**qa-engineer** 에이전트가 E2E 테스트 및 QA를 진행해야 합니다"
+   - "**tester** 에이전트가 E2E 테스트 및 QA를 진행해야 합니다"
 
 ## QA 버그 수정 프로토콜
 
@@ -330,7 +330,7 @@ Integration 버그는 주로 다음 원인:
 
 ### Step 4: Status 변경
 - Bug Status를 `Open` → `Resolved`로 변경
-- qa-engineer가 재검증 후 `Verified`로 최종 변경
+- tester가 재검증 후 `Verified`로 최종 변경
 
 ## Korean Communication
 

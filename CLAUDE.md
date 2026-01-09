@@ -116,36 +116,12 @@ git worktree add ../signal-flare-pitch-017 -b pitch/017-template-management
 # Quick Flow는 main에서 직접 작업 가능
 ```
 
-## Workflow Commands
+## Workflow & Agent System
 
-```
-/start-feature <name>   # 워크플로우 시작 (worktree 생성)
-/handoff                # Phase 전환 + 에이전트 자동 호출
-/auto-pipeline          # PLANNING 이후 자동 진행 (→ DONE)
-/qa-round               # QA 검증 라운드
-/commit-push-pr         # 완료 및 PR 생성
-/check-status           # 현재 상태 확인
-```
+- **Workflow Commands**: `/start-feature`, `/handoff`, `/auto-pipeline`, `/qa-round`, `/commit-push-pr`, `/check-status`
+- **Agents (6개)**: `feature-planner`, `fastapi-backend`, `frontend-senior-react`, `integrator`, `tester`, `problem-solver`
 
-## Agent System (6 Agents)
-
-```
-PLANNING:        feature-planner (기획 + 설계 + UI 통합)
-IMPLEMENTATION:  fastapi-backend, frontend-senior-react, integrator
-TESTING:         tester (테스트 전략 + 코드 + QA 통합)
-SUPPORT:         problem-solver (크로스 도메인 버그)
-```
-
-### Agent Selection Guide
-
-| 상황 | 에이전트 |
-|------|---------|
-| 새 기능 기획 | `feature-planner` |
-| Backend API 구현 | `fastapi-backend` |
-| Frontend 화면 구현 | `frontend-senior-react` |
-| Mock → Real API | `integrator` |
-| 테스트/QA | `tester` |
-| 버그 (원인 불명) | `problem-solver` |
+> 상세 내용은 아래 문서 참조
 
 ## Related Documentation
 

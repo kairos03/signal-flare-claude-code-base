@@ -30,11 +30,7 @@ cat docs/workflow-state.md
 [Phase별 관련 에이전트만 표시]
 
 Planning:
-  └─ product-planner: [✅ Done / 🔄 In Progress / ⏳ Waiting]
-
-Design:
-  ├─ software-architect: [status]
-  └─ ui-ux-designer: [status]
+  └─ feature-planner: [✅ Done / 🔄 In Progress / ⏳ Waiting]
 
 Implementation:
   ├─ fastapi-backend: [status]
@@ -43,9 +39,8 @@ Implementation:
 Integration:
   └─ integrator: [status]
 
-Testing & QA:
-  ├─ test-engineer: [status]
-  └─ qa-engineer: [status]
+Testing:
+  └─ tester: [status]
 
 ═══════════════════════════════════════════════════════════════
 📈 PROGRESS
@@ -54,16 +49,15 @@ Testing & QA:
 [■■■■■■■□□□] 70% - [현재 Phase 설명]
 
 Completed:
-  ✅ Planning (product-planner)
-  ✅ Design (architect, designer)
+  ✅ Planning (feature-planner)
   ✅ Backend Implementation
+  ✅ Frontend Implementation
 
 In Progress:
-  🔄 Frontend Implementation (60%)
+  🔄 Integration (60%)
 
 Remaining:
-  ⏳ Integration
-  ⏳ QA
+  ⏳ Testing
 
 ═══════════════════════════════════════════════════════════════
 📝 RECENT ACTIVITY (Last 5)
@@ -88,7 +82,7 @@ Remaining:
 예시:
 - "frontend-senior-react 에이전트가 Frontend 구현을 계속 진행하세요"
 - "/handoff를 실행하여 다음 에이전트로 전환하세요"
-- "BUG-001을 수정한 후 qa-engineer에게 재검증 요청하세요"
+- "BUG-001을 수정한 후 tester에게 재검증 요청하세요"
 
 ═══════════════════════════════════════════════════════════════
 ```
@@ -141,7 +135,7 @@ Recent Activity Log 전체 출력:
 ```
 ⚠️  WARNING: Phase와 Agent Status가 일치하지 않습니다.
    Phase: IMPLEMENTATION
-   But: software-architect가 아직 In Progress 상태
+   But: feature-planner가 아직 In Progress 상태
 
    조치: /handoff를 실행하여 상태를 정리하세요.
 ```

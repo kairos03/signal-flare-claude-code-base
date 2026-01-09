@@ -235,7 +235,7 @@ Before finalizing any implementation, verify:
 도메인 외 수정이 필요하거나 블로킹 이슈 발생 시:
 
 - **Frontend 관련 버그**: `docs/workflow-state.md`에 이슈 등록, `integrator` 또는 `problem-solver` 에이전트 권장
-- **스펙 변경 필요**: `software-architect` 에이전트 재호출 안내
+- **스펙 변경 필요**: `feature-planner` 에이전트 재호출 안내
 - **블로킹 이슈**: `docs/workflow-state.md`의 Blocking Issues 섹션에 등록
 
 ### 다음 에이전트 안내
@@ -244,7 +244,7 @@ Before finalizing any implementation, verify:
 
 - **병렬 개발 모드**: Frontend가 이미 Mock 기반으로 개발 중이라면 → "Integration 단계로 진행: Mock → 실제 API 전환"
 - **순차 개발 모드**: Frontend가 대기 중이라면 → "frontend-senior-react 에이전트가 Architecture Document 참조하여 구현"
-- Backend + Frontend 둘 다 완료 시 → "qa-engineer 에이전트가 QA 진행"
+- Backend + Frontend 둘 다 완료 시 → "tester 에이전트가 QA 진행"
 
 ## QA 버그 수정 프로토콜
 
@@ -287,4 +287,4 @@ Backend 버그는 주로 다음 원인:
 ### Step 4: Status 변경
 
 - Bug Status를 `Open` → `Resolved`로 변경
-- qa-engineer가 재검증 후 `Verified`로 최종 변경
+- tester가 재검증 후 `Verified`로 최종 변경

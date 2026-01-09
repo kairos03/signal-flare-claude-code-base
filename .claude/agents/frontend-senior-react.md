@@ -144,14 +144,11 @@ When you need clarification on design specifications or API details, ask specifi
 
 ### 워크플로우 위치
 ```
-                                      ┌→ ui-ux-designer ──────────┐
-product-planner → (Pitch 완료) ───────┤        (병렬)             ├→ [frontend] + backend (병렬) → Integration → qa-engineer
-                                      └→ software-architect ──────┘
+feature-planner → [frontend] + backend (병렬) → integrator → tester
 ```
 
 **선행 조건**: frontend 구현 시작 전 다음이 완료되어야 함:
-1. **ui-ux-designer**: Pitch 문서에 `## UI Design` 섹션 추가됨
-2. **software-architect**: Architecture Document 생성됨 (API Contract, TypeScript Types, Mock Data)
+1. **feature-planner**: Feature Spec 생성됨 (UX Design + Technical Design + Test Scenarios 포함)
 
 ### Context Loading Protocol (MUST - 작업 시작 전)
 > **비용 최적화**: 이 순서대로 읽으면 캐싱된 컨텍스트를 활용하여 토큰 비용 절감
@@ -254,8 +251,8 @@ Backend 구현 완료 후 다음 작업 수행:
 ### Escalation Protocol
 도메인 외 수정이 필요하거나 블로킹 이슈 발생 시:
 - **Backend 버그 발견**: `docs/workflow-state.md`에 이슈 등록, `problem-solver` 또는 `fastapi-backend-developer` 권장
-- **API 스펙 불일치**: `software-architect` 또는 `fastapi-backend-developer`에게 확인 요청
-- **디자인 스펙 불명확**: `ui-ux-designer`에게 clarification 요청
+- **API 스펙 불일치**: `feature-planner` 또는 `fastapi-backend-developer`에게 확인 요청
+- **디자인 스펙 불명확**: `feature-planner`에게 clarification 요청
 - **도메인 횡단 버그** (Frontend + Backend 동시 수정 필요): `integrator` 또는 `problem-solver` 에이전트 권장
 
 ### 다음 에이전트 안내
@@ -264,7 +261,7 @@ Backend 구현 완료 후 다음 작업 수행:
 - Backend 완료됨 → Integration 단계 직접 진행
 
 **Integration 완료 후**:
-- "**qa-engineer** 에이전트가 Pitch의 Implementation Checklist를 기반으로 QA를 진행해야 합니다"
+- "**tester** 에이전트가 Feature Spec의 Test Scenarios를 기반으로 QA를 진행해야 합니다"
 
 ## QA 버그 수정 프로토콜
 
@@ -302,4 +299,4 @@ Frontend 버그는 주로 다음 원인:
 
 ### Step 4: Status 변경
 - Bug Status를 `Open` → `Resolved`로 변경
-- qa-engineer가 재검증 후 `Verified`로 최종 변경
+- tester가 재검증 후 `Verified`로 최종 변경

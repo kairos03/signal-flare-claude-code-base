@@ -115,7 +115,7 @@ pitch/{pitch_id}-{short-name}
 pitch_id: "XXX"
 title: "[Feature Name]"
 created_at: "[현재 날짜]"
-author: "product-planner"
+author: "feature-planner"
 track: "[standard|full]"
 branch: "pitch/XXX-feature-name"
 worktree: "../signal-flare-pitch-XXX"
@@ -124,7 +124,7 @@ workflow:
   phase: "PLANNING"
   steps_completed: []
   current_step: "problem-definition"
-  current_agent: "product-planner"
+  current_agent: "feature-planner"
   last_updated: "[현재 시간 ISO 8601]"
 
 input_documents: []
@@ -154,19 +154,17 @@ input_documents: []
 
 | Agent | Status | Last Update | Progress | Notes |
 |-------|--------|-------------|----------|-------|
-| product-planner | 🔄 In Progress | [현재 시간] | 0% | 기획 시작 |
-| software-architect | ⏳ Waiting | - | - | Planning 완료 후 시작 |
-| ui-ux-designer | ⏳ Waiting | - | - | Planning 완료 후 시작 |
-| fastapi-backend | ⏳ Waiting | - | - | Design 완료 후 시작 |
-| frontend-senior-react | ⏳ Waiting | - | - | Design 완료 후 시작 |
+| feature-planner | 🔄 In Progress | [현재 시간] | 0% | 기획 시작 |
+| fastapi-backend | ⏳ Waiting | - | - | Planning 완료 후 시작 |
+| frontend-senior-react | ⏳ Waiting | - | - | Planning 완료 후 시작 |
 | integrator | ⏳ Waiting | - | - | Implementation 완료 후 시작 |
-| qa-engineer | ⏳ Waiting | - | - | Integration 완료 후 시작 |
+| tester | ⏳ Waiting | - | - | Integration 완료 후 시작 |
 ```
 
 #### 5e. Recent Activity Log 추가
 
 ```markdown
-| [현재 시간] | product-planner | **Pitch XXX 시작** | [Feature Name] 기획 시작, Track: [track] |
+| [현재 시간] | feature-planner | **Pitch XXX 시작** | [Feature Name] 기획 시작, Track: [track] |
 ```
 
 ### 6. 다음 단계 안내
@@ -192,7 +190,7 @@ input_documents: []
   make install
   claude  # Claude Code 재시작
 
-→ product-planner 에이전트로 Pitch 문서 작성을 시작하세요.
+→ feature-planner 에이전트로 Feature Spec 작성을 시작하세요.
 → 작성할 섹션:
   1. Problem (문제 정의)
   2. Appetite (투자 범위)

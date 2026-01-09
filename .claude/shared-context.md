@@ -103,33 +103,7 @@ View (React Component) → ViewModel (Custom Hook) → Service → API
 
 ---
 
-## 6. Current Sprint Context
-
-### Active Feature
-- **Pitch**: `docs/pitches/in-progress/012-organization-user-system.md`
-- **Architecture**: `docs/architecture/012-organization-user-system.md`
-- **Priority**: P0 (Foundation for all collaboration features)
-- **Size**: Big Batch (2-3 weeks)
-
-### Key Decisions (ADRs from Architecture Doc)
-1. **Single Organization per User** (MVP): One user belongs to one org only
-2. **JWT includes organization_id**: Fast auth, minimal DB queries
-3. **nanoid invite codes**: URL-safe 10 chars, collision-resistant
-4. **Dependency Injection permissions**: FastAPI Depends for role checks
-5. **MeetingSeries replaces OneOnOne**: participant1_id/participant2_id structure
-
-### Implementation Status
-- [x] Architecture design completed
-- [x] UI/UX design completed
-- [x] Backend Phase 1-3 (Organization, Auth, Members)
-- [ ] Backend Phase 4-5 (MeetingSeries migration)
-- [ ] Frontend implementation
-- [ ] Integration
-- [ ] QA
-
----
-
-## 7. API Patterns
+## 6. API Patterns
 
 ### Authentication
 - JWT Bearer token in Authorization header
@@ -159,7 +133,7 @@ View (React Component) → ViewModel (Custom Hook) → Service → API
 
 ---
 
-## 8. Testing Patterns
+## 7. Testing Patterns
 
 ### Backend
 - pytest + pytest-asyncio
@@ -180,7 +154,7 @@ pnpm exec playwright test  # E2E tests
 
 ---
 
-## 9. Document References
+## 8. Document References
 
 | Document | Purpose | Location |
 |----------|---------|----------|
@@ -192,87 +166,9 @@ pnpm exec playwright test  # E2E tests
 
 ---
 
-## 10. Agent Quick Reference
-
-| Agent | Responsibility | Key Inputs |
-|-------|---------------|------------|
-| product-planner | Feature specification | User needs → Pitch doc |
-| software-architect | Technical design | Pitch → Architecture doc |
-| ui-ux-designer | UI/UX specification | Pitch → Design in Pitch |
-| fastapi-backend | Backend implementation | Architecture → Code |
-| frontend-senior-react | Frontend implementation | Architecture + Design → Code |
-| integrator | Mock → API transition | Both codebases |
-| problem-solver | Cross-domain bugs | Any codebase |
-| qa-engineer | Testing & validation | All docs → QA report |
+> **Agent 상세**: `docs/agent-system.md` 참조
+> **Workflow 상세**: `docs/workflow-guide.md` 참조
 
 ---
 
-## 11. Workflow with QA Feedback Loop
-
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                           DEVELOPMENT WORKFLOW                          │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
-│   product-planner                                                       │
-│         │                                                               │
-│         ▼                                                               │
-│   ┌─────────────────────────────────────┐                              │
-│   │ software-architect + ui-ux-designer │ (병렬)                        │
-│   └─────────────────────────────────────┘                              │
-│         │                                                               │
-│         ▼                                                               │
-│   ┌─────────────────────────────────────┐                              │
-│   │ fastapi-backend + frontend-react    │ (병렬)                        │
-│   │              │                      │                              │
-│   │    problem-solver (횡단 이슈)        │                              │
-│   └─────────────────────────────────────┘                              │
-│         │                                                               │
-│         ▼                                                               │
-│     integrator                                                          │
-│         │                                                               │
-│         ▼                                                               │
-│   ┌─────────────────────────────────────────────────────────────────┐  │
-│   │                      QA FEEDBACK LOOP                           │  │
-│   │                                                                 │  │
-│   │   qa-engineer ──► 버그 발견? ──► Yes ──► Bug Report 작성       │  │
-│   │        ▲                │                      │                │  │
-│   │        │               No                      ▼                │  │
-│   │        │                │         ┌────────────────────────┐   │  │
-│   │        │                │         │ 버그 유형별 에이전트 할당: │   │  │
-│   │        │                │         │ • Backend → fastapi    │   │  │
-│   │        │                │         │ • Frontend → react     │   │  │
-│   │        │                │         │ • Integration → integr │   │  │
-│   │        │                │         │ • Cross → problem-solv │   │  │
-│   │        │                │         └────────────────────────┘   │  │
-│   │        │                │                      │                │  │
-│   │        │                │                      ▼                │  │
-│   │        │                │              버그 수정 완료            │  │
-│   │        │                │                      │                │  │
-│   │        │                │                      ▼                │  │
-│   │        └────────────────┼──────────── 재검증 (회귀 테스트)      │  │
-│   │                         │                      │                │  │
-│   │                         │            ┌────────┴────────┐       │  │
-│   │                         │            ▼                 ▼       │  │
-│   │                         │        Pass (Verified)    Fail       │  │
-│   │                         │            │                 │       │  │
-│   │                         ▼            │                 └──► 루프 │  │
-│   │                      QA 완료 ◄───────┘                         │  │
-│   └─────────────────────────────────────────────────────────────────┘  │
-│         │                                                               │
-│         ▼                                                               │
-│       DONE                                                              │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
-```
-
-### QA Feedback Loop Rules
-1. **버그 발견 시**: `docs/workflow-state.md`의 QA Bugs 섹션에 등록
-2. **에이전트 할당**: 버그 유형(Backend/Frontend/Integration/Cross-Domain)에 따라 자동 할당
-3. **수정 완료 시**: Bug Status를 `Resolved`로 변경
-4. **재검증**: qa-engineer가 수정 확인 + 회귀 테스트
-5. **완료 조건**: 모든 버그가 `Verified` 상태여야 DONE 진행 가능
-
----
-
-*Last updated: 2026-01-01*
+*Last updated: 2026-01-09*

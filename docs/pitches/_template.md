@@ -3,14 +3,14 @@
 pitch_id: "XXX"
 title: "[Feature Name]"
 created_at: "YYYY-MM-DD"
-author: "product-planner"
+author: "feature-planner"
 track: "standard"  # quick | standard | full
 
 workflow:
-  phase: "PLANNING"  # PLANNING | DESIGN | IMPLEMENTATION | INTEGRATION | TESTING | QA | QA_FIX | DONE
+  phase: "PLANNING"  # PLANNING | IMPLEMENTATION | INTEGRATION | TESTING | QA_FIX | DONE
   steps_completed: []
   current_step: "problem-definition"
-  current_agent: "product-planner"
+  current_agent: "feature-planner"
   last_updated: "YYYY-MM-DDTHH:MM:SS"
 
 # Input documents referenced during planning (BMAD discover_inputs style)
@@ -133,17 +133,13 @@ input_documents: []
 
 ## Implementation Checklist
 
-### Planning (product-planner)
-- [ ] Problem 정의
+### Planning (feature-planner)
+- [ ] Problem 정의 & UX Design
 - [ ] Appetite 설정
-- [ ] Solution (유저 플로우, 와이어프레임)
+- [ ] Solution (유저 플로우, 와이어프레임, 상태별 UI)
+- [ ] Technical Design (API Contract, TypeScript Types, Mock Data)
+- [ ] Test Scenarios 정의
 - [ ] Rabbit Holes & No-gos 정의
-
-### Design (software-architect + ui-ux-designer)
-- [ ] Architecture 문서 작성
-- [ ] API Contract 정의
-- [ ] UI 스펙 작성
-- [ ] 디자인 시스템 업데이트 (필요시)
 
 ### Backend (fastapi-backend)
 - [ ] 모델 생성
@@ -164,13 +160,10 @@ input_documents: []
 - [ ] Mock → Real API 전환
 - [ ] Integration Report 작성
 
-### Testing (test-engineer)
+### Testing & QA (tester)
+- [ ] 테스트 시나리오 실행 (Feature Spec 기반)
 - [ ] Edge case 유닛테스트
-- [ ] Integration 테스트
-- [ ] E2E 테스트
-
-### QA (qa-engineer)
-- [ ] 테스트 시나리오 작성
+- [ ] E2E 테스트 (Playwright)
 - [ ] 수동 탐색적 테스트
 - [ ] QA 리포트 작성
 - [ ] 릴리즈 체크리스트 검증
@@ -183,7 +176,7 @@ input_documents: []
 
 | Timestamp | From | To | Notes |
 |-----------|------|-----|-------|
-| YYYY-MM-DD HH:MM | product-planner | architect + designer | Planning 완료, Design 시작 |
+| YYYY-MM-DD HH:MM | feature-planner | backend + frontend | Planning 완료, Implementation 시작 |
 
 ---
 

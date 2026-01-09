@@ -19,12 +19,10 @@
 
 ### Phase Definitions
 - `IDLE`: 진행 중인 피처 없음
-- `PLANNING`: product-planner 작업 중
-- `DESIGN`: software-architect + ui-ux-designer 작업 중
+- `PLANNING`: feature-planner 작업 중
 - `IMPLEMENTATION`: backend + frontend 구현 중
 - `INTEGRATION`: Mock → 실제 API 전환 중
-- `TESTING`: test-engineer 테스트 작성 중
-- `QA`: qa-engineer 테스트 중
+- `TESTING`: tester 테스트 작성 및 QA 중
 - `QA_FIX`: QA에서 발견된 버그 수정 중
 - `DONE`: 배포 완료
 
@@ -60,12 +58,7 @@
 ## Dependencies & Workflow
 
 ```
-product-planner
-      │
-      ▼
-┌─────────────────────────────────────┐
-│  software-architect + ui-ux-designer │ (병렬)
-└─────────────────────────────────────┘
+feature-planner
       │
       ▼
 ┌─────────────────────────────────────┐
@@ -76,9 +69,9 @@ product-planner
   integrator
       │
       ▼
-  qa-engineer ◄─────────────┐
-      │                     │
-      ▼                     │
+    tester ◄─────────────┐
+      │                  │
+      ▼                  │
   버그 발견? ──Yes──► QA_FIX ─┘
       │
      No
@@ -88,12 +81,10 @@ product-planner
 ```
 
 ### Dependency Rules
-1. **software-architect** + **ui-ux-designer**: product-planner 완료 후 병렬 진행
-2. **fastapi-backend**: software-architect 완료 후 시작 가능
-3. **frontend-senior-react**: software-architect + ui-ux-designer 모두 완료 후 시작 가능
-4. **integrator**: backend + frontend 모두 완료 후 시작
-5. **qa-engineer**: integration 완료 후 시작
-6. **QA Feedback Loop**: 버그 발견 시 → 수정 → 재검증 → 완료까지 반복
+1. **fastapi-backend** + **frontend-senior-react**: feature-planner 완료 후 병렬 진행
+2. **integrator**: backend + frontend 모두 완료 후 시작
+3. **tester**: integration 완료 후 시작
+4. **QA Feedback Loop**: 버그 발견 시 → 수정 → 재검증 → 완료까지 반복
 
 ---
 

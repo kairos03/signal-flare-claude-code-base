@@ -80,7 +80,7 @@ cd frontend && pnpm exec playwright test
 > **Pitch ID**: [XXX]
 > **QA Round**: [N]
 > **Date**: [YYYY-MM-DD HH:MM]
-> **QA Engineer**: qa-engineer
+> **QA Engineer**: tester
 
 ---
 
@@ -219,7 +219,7 @@ cd frontend && pnpm exec playwright test
 #### 5a. Agent Status 업데이트
 
 ```markdown
-| qa-engineer | 🔄 In Progress | [현재 시간] | [진행률]% | QA Round [N] 진행 중 |
+| tester | 🔄 In Progress | [현재 시간] | [진행률]% | QA Round [N] 진행 중 |
 ```
 
 #### 5b. 버그 발견 시
@@ -234,7 +234,7 @@ QA Bugs 섹션에 버그 추가 (Bug Template 사용)
 #### 5d. Recent Activity Log 추가
 
 ```markdown
-| [현재 시간] | qa-engineer | **QA Round [N] 완료** | [요약: X bugs found, Y tests passed] |
+| [현재 시간] | tester | **QA Round [N] 완료** | [요약: X bugs found, Y tests passed] |
 ```
 
 ### 6. 결과 출력
