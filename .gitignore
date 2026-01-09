@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# QA Reports (Playwright & Allure results)
+qa-reports/test-results/
+qa-reports/html-report/
+qa-reports/test-results.json
+qa-reports/allure-results/
+qa-reports/allure-report/
+
+# Docker
+postgres_data/

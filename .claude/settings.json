@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "edit|write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [[ \"$CLAUDE_FILE_PATH\" == */backend/*.py ]]; then cd /Users/bong/Develop/signal-flare/backend && uv run ruff check --fix \"$CLAUDE_FILE_PATH\" 2>&1 && uv run ruff format \"$CLAUDE_FILE_PATH\" 2>&1 && uv run ty check \"$CLAUDE_FILE_PATH\" 2>&1; fi || true",
+            "timeout": 30,
+            "statusMessage": "Running ruff & ty on backend file..."
+          },
+          {
+            "type": "command",
+            "command": "if [[ \"$CLAUDE_FILE_PATH\" == */frontend/*.ts || \"$CLAUDE_FILE_PATH\" == */frontend/*.tsx ]]; then cd /Users/bong/Develop/signal-flare/frontend && pnpm biome check --write \"$CLAUDE_FILE_PATH\" 2>&1; fi || true",
+            "timeout": 30,
+            "statusMessage": "Running biome on frontend file..."
+          }
+        ]
+      }
+    ]
+  }
+}
